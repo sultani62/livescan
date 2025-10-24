@@ -1,814 +1,966 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Primax Live Scan | Trusted Fingerprinting Services</title>
-  <meta name="description" content="Primax Live Scan offers fast, certified fingerprinting and background checks in Sacramento. Walk-ins welcome or book online." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Primax Live Scan | Trusted Fingerprinting Services</title>
+    <meta
+      name="description"
+      content="Fast, certified Live Scan fingerprinting in Sacramento. Walk-ins welcome or book online."
+    />
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Bootstrap 5.3 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
 
-  <style>
-    /* ========== YOUR PRIMAXTAX.COM STYLES (slightly adapted) ========== */
-    :root {
-      --primary: #003366;
-      --primary-dark: #00264d;
-      --secondary: #0066cc;
-      --accent: #ff9900;
-      --accent-light: #ffcc66;
-      --light: #f8f9fa;
-      --dark: #212529;
-      --gray: #6c757d;
-      --success: #28a745;
-    }
-    body {
-      font-family: "Montserrat", sans-serif;
-      color: var(--dark);
-      overflow-x: hidden;
-      background-color: #f9fafb;
-      margin: 0;
-      padding: 0;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      font-family: "Playfair Display", serif;
-      font-weight: 700;
-      color: var(--primary);
-    }
+    <style>
+      :root {
+        --primary: #003366;
+        --primary-dark: #00264d;
+        --secondary: #0066cc;
+        --accent: #ff9900;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --gray: #6c757d;
+      }
 
-    /* Animations */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animated { animation-duration: 0.8s; animation-fill-mode: both; }
-    .animate__fadeInUp { animation-name: fadeInUp; }
-    .delay-1 { animation-delay: 0.1s; }
-    .delay-2 { animation-delay: 0.2s; }
-    .delay-3 { animation-delay: 0.3s; }
-    .delay-4 { animation-delay: 0.4s; }
-    .delay-5 { animation-delay: 0.5s; }
+      body {
+        font-family: "Montserrat", sans-serif;
+        color: var(--dark);
+        background-color: #f9fafb;
+        overflow-x: hidden;
+      }
 
-    /* Navbar */
-    #navbar {
-      background-color: transparent !important;
-      transition: background-color 0.3s ease, box-shadow 0.3s ease;
-      padding: 1rem 0;
-    }
-    #navbar.scrolled {
-      background-color: white !important;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      padding: 0.5rem 0;
-    }
-    .navbar-brand {
-      font-weight: 800;
-      font-size: 1.8rem;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-    }
-    .navbar-brand i { margin-right: 8px; }
-    .navbar-nav .nav-link {
-      color: var(--accent) !important;
-      font-weight: 500;
-      padding: 0.5rem 1rem !important;
-      margin: 0 5px;
-      border-radius: 5px;
-      transition: all 0.3s;
-      position: relative;
-    }
-    .navbar-nav .nav-link:hover,
-    .navbar-nav .nav-link.active {
-      color: var(--secondary) !important;
-      background-color: rgba(0, 102, 204, 0.1);
-    }
-    .navbar-nav .nav-link::after {
-      content: "";
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: 0;
-      left: 50%;
-      background-color: var(--accent);
-      transition: all 0.3s;
-    }
-    .navbar-nav .nav-link:hover::after,
-    .navbar-nav .nav-link.active::after {
-      width: 100%;
-      left: 0;
-    }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        color: var(--primary);
+      }
 
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(0,51,102,0.9) 0%, rgba(0,38,77,0.8) 100%),
-                  url("https://images.unsplash.com/photo-1554224154-25250fe497b5?ixlib=rb-4.0.3") center/cover no-repeat;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.3) 100%);
-      pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 2; }
-    .hero h1 {
-      font-size: 4.5rem;
-      color: white;
-      line-height: 1.2;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-    }
-    .hero p {
-      font-size: 1.3rem;
-      color: rgba(255,255,255,0.9);
-      max-width: 800px;
-      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-    }
-    .btn-primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      padding: 14px 35px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 1.1rem;
-      transition: all 0.4s;
-      box-shadow: 0 5px 15px rgba(255,153,0,0.3);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: white;
-    }
-    .btn-primary:hover {
-      background-color: #e68a00;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(255,153,0,0.4);
-    }
-    .btn-outline-primary {
-      border: 2px solid rgba(255,255,255,0.5);
-      color: white;
-      padding: 14px 35px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 1.1rem;
-      transition: all 0.4s;
-      text-decoration: none;
-      backdrop-filter: blur(5px);
-    }
-    .btn-outline-primary:hover {
-      background-color: rgba(255,255,255,0.1);
-      border-color: white;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(255,255,255,0.2);
-    }
+      /* Navbar */
+      #mainNavbar {
+        background-color: transparent !important;
+        padding: 1rem 0;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      #mainNavbar.scrolled {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        padding: 0.5rem 0;
+      }
+      .navbar-brand {
+        font-weight: 800;
+        font-size: 1.6rem;
+        color: var(--accent);
+        transition: all 0.3s ease;
+      }
+      .navbar-brand i {
+        margin-right: 8px;
+      }
+      .nav-link {
+        color: var(--accent) !important;
+        font-weight: 500;
+        position: relative;
+        margin: 0 5px;
+        padding: 0.5rem 1rem !important;
+        transition: all 0.3s ease;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--secondary) !important;
+        background-color: rgba(0, 102, 204, 0.1);
+        transform: translateY(-2px);
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: var(--accent);
+        transition: all 0.3s ease;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+        left: 0;
+      }
 
-    .hero-stats {
-      margin-top: 50px;
-    }
-    .stat-item {
-      background-color: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 15px;
-      padding: 20px;
-      text-align: center;
-      border: 1px solid rgba(255,255,255,0.2);
-      transition: transform 0.3s;
-    }
-    .stat-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      border-color: rgba(255,153,0,0.5);
-    }
-    .stat-number {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 5px;
-    }
-    .stat-label {
-      color: white;
-      font-size: 1rem;
-    }
+      /* Hero */
+      .hero {
+        background: linear-gradient(
+            135deg,
+            rgba(0, 51, 102, 0.5) 0%,
+            rgba(0, 38, 77, 0.5) 100%
+          ),
+          url("background-design-with-neon-fingerprint_23-2148387749.jpg")
+            center/cover no-repeat;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 153, 0, 0.1) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(0, 102, 204, 0.1) 0%,
+            transparent 40%
+          );
+        z-index: 1;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        animation: fadeInUp 1s ease-out;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        color: white;
+        line-height: 1.2;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        margin-bottom: 1.5rem;
+        animation: slideInDown 1s ease-out;
+      }
+      .hero p {
+        
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.95);
+        /* max-width: 800px; */
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        margin-bottom: 2rem;
+        animation: slideInUp 1s ease-out 0.2s both;
+      }
+      .btn-primary {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        padding: 14px 36px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        box-shadow: 0 8px 25px rgba(255, 153, 0, 0.4);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+      .btn-primary:hover {
+        background-color: #e68a00;
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 12px 35px rgba(255, 153, 0, 0.6);
+      }
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+      .btn-outline-light {
+        border-width: 2px;
+        padding: 12px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .btn-outline-light:hover {
+        background-color: white;
+        color: var(--primary) !important;
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+      }
 
-    /* Sections */
-    .section {
-      padding: 100px 0;
-      position: relative;
-    }
-    .section-light { background-color: white; }
-    .section-dark { background-color: #f8f9fa; }
-    .section-title {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-    .section-title h2 {
-      font-size: 2.8rem;
-      display: inline-block;
-      position: relative;
-      padding-bottom: 15px;
-    }
-    .section-title h2::after {
-      content: "";
-      position: absolute;
-      width: 100px;
-      height: 4px;
-      background-color: var(--accent);
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      border-radius: 2px;
-    }
-    .section-subtitle {
-      color: var(--gray);
-      font-size: 1.2rem;
-      max-width: 700px;
-      margin: 20px auto 0;
-      text-align: center;
-    }
+      /* Sections */
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+      .section-title h2 {
+        font-size: 2.8rem;
+        display: inline-block;
+        position: relative;
+        padding-bottom: 16px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .section-title h2::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent), var(--secondary));
+        border-radius: 2px;
+      }
 
-    /* Services */
-    .service-card {
-      border: none;
-      border-radius: 15px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      transition: all 0.4s;
-      height: 100%;
-      background: linear-gradient(to bottom, #ffffff, #f8f9fa);
-      position: relative;
-      overflow: hidden;
-    }
-    .service-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(45deg, rgba(0,102,204,0.05), rgba(255,153,0,0.05));
-      opacity: 0;
-      transition: opacity 0.4s;
-      z-index: 1;
-    }
-    .service-card:hover {
-      transform: translateY(-15px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-    }
-    .service-card:hover::before {
-      opacity: 1;
-    }
-    .service-card-inner {
-      padding: 35px;
-      position: relative;
-      z-index: 2;
-    }
-    .service-icon {
-      font-size: 3.5rem;
-      color: var(--accent);
-      margin-bottom: 25px;
-      transition: transform 0.3s;
-    }
-    .service-card:hover .service-icon {
-      transform: scale(1.1);
-    }
-    .service-card h3 {
-      font-size: 1.6rem;
-      margin-bottom: 15px;
-    }
-    .service-card p {
-      color: var(--gray);
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-    .service-link {
-      color: var(--secondary);
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-    }
-    .service-link:hover {
-      color: var(--accent);
-      gap: 10px;
-    }
+      /* Services */
+      .service-box {
+        background: white;
+        border-radius: 0;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        position: relative;
+        border: 2px solid transparent;
+      }
+      .service-box:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        border-color: var(--accent);
+      }
+      .service-img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .service-box:hover .service-img {
+        transform: scale(1.1);
+      }
+      .service-number {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: var(--accent);
+        color: white;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.3rem;
+        box-shadow: 0 4px 12px rgba(255, 153, 0, 0.4);
+        z-index: 2;
+        animation: pulse 2s infinite;
+      }
+      .service-content {
+        padding: 24px;
+      }
+      .service-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 16px;
+        color: var(--primary);
+        transition: color 0.3s ease;
+      }
+      .service-box:hover .service-content h3 {
+        color: var(--secondary);
+      }
+      .service-content p {
+        color: var(--gray);
+        font-size: 0.98rem;
+        margin-bottom: 18px;
+        line-height: 1.6;
+      }
+      .btn-service {
+        color: var(--secondary);
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        padding: 8px 0;
+      }
+      .btn-service:hover {
+        color: var(--accent);
+        transform: translateX(4px);
+      }
+      .btn-service i {
+        transition: transform 0.3s ease;
+      }
+      .btn-service:hover i {
+        transform: translateX(2px);
+      }
 
-    /* Process */
-    .process-section {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: white;
-      padding: 80px 0;
-    }
-    .process-step {
-      text-align: center;
-      padding: 30px 20px;
-      position: relative;
-    }
-    .process-step:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: -25px;
-      width: 50px;
-      height: 2px;
-      background-color: rgba(255,255,255,0.2);
-      transform: translateY(-50%);
-    }
-    .process-step-icon {
-      width: 80px;
-      height: 80px;
-      background-color: rgba(255,255,255,0.1);
-      border: 2px solid rgba(255,255,255,0.2);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      font-size: 2rem;
-      color: white;
-      transition: all 0.4s;
-    }
-    .process-step:hover .process-step-icon {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      transform: scale(1.1);
-    }
-    .process-step h4 {
-      color: white;
-      margin-bottom: 10px;
-      font-size: 1.4rem;
-    }
-    .process-step p {
-      color: rgba(255,255,255,0.8);
-      line-height: 1.6;
-    }
+      /* How It Works */
+      .how-it-works-item {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 24px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        border-left: 4px solid var(--accent);
+      }
+      .how-it-works-item:hover {
+        transform: translateX(8px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        background: white;
+      }
+      .check-icon {
+        color: var(--accent);
+        font-size: 1.4rem;
+        margin-top: 4px;
+        min-width: 28px;
+      }
 
-    /* Promise */
-    .promise-content {
-      display: flex;
-      align-items: center;
-      gap: 50px;
-    }
-    .promise-text { flex: 1; }
-    .promise-img {
-      flex: 1;
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-    }
-    .promise-img img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+      /* Mobile Promo */
+      .mobile-promo {
+        background: linear-gradient(135deg, #f0f7ff 0%, #e6f3ff 100%);
+        text-align: center;
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .mobile-promo::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+        opacity: 0.1;
+        border-radius: 50%;
+      }
+      .mobile-promo::after {
+        content: "";
+        position: absolute;
+        bottom: -80px;
+        left: -80px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          var(--secondary) 0%,
+          transparent 70%
+        );
+        opacity: 0.08;
+        border-radius: 50%;
+      }
 
-    /* Mobile Promo */
-    .mobile-promo {
-      text-align: center;
-      padding: 60px 0;
-      background-color: #f0f7ff;
-    }
-    .mobile-promo h1 {
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-    }
-    .mobile-promo p {
-      font-size: 1.2rem;
-      max-width: 800px;
-      margin: 0 auto 30px;
-    }
+      /* Footer */
+      footer {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 80px 0 40px;
+        position: relative;
+      }
+      footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 10% 20%,
+          rgba(255, 153, 0, 0.1) 0%,
+          transparent 30%
+        );
+      }
+      .footer-logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .footer-logo span {
+        color: var(--accent);
+      }
+      .footer-link {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        display: block;
+        margin-bottom: 12px;
+        transition: all 0.3s ease;
+        padding: 6px 0;
+      }
+      .footer-link:hover {
+        color: var(--accent);
+        transform: translateX(4px);
+      }
+      .footer-title {
+        color: white;
+        font-size: 1.4rem;
+        margin-bottom: 24px;
+        position: relative;
+        padding-bottom: 12px;
+      }
+      .footer-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--secondary));
+        border-radius: 2px;
+      }
 
-    /* Status Check */
-    .status-check {
-      background-color: white;
-      border-radius: 15px;
-      padding: 40px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    }
-    .status-check a {
-      color: var(--secondary);
-      font-weight: 600;
-      text-decoration: underline;
-    }
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes slideInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 153, 0, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 12px rgba(255, 153, 0, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 153, 0, 0);
+        }
+      }
 
-    /* Footer */
-    footer {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: white;
-      padding: 70px 0 30px;
-      position: relative;
-    }
-    .footer-logo {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: white;
-      margin-bottom: 20px;
-    }
-    .footer-logo span { color: var(--accent); }
-    .footer-col { margin-bottom: 30px; }
-    .footer-link {
-      color: rgba(255,255,255,0.8);
-      text-decoration: none;
-      display: block;
-      margin-bottom: 10px;
-      transition: color 0.3s;
-    }
-    .footer-link:hover { color: var(--accent); }
-    .footer-title {
-      color: white;
-      font-size: 1.3rem;
-      margin-bottom: 20px;
-      position: relative;
-      padding-bottom: 10px;
-    }
-    .footer-title::after {
-      content: "";
-      position: absolute;
-      width: 50px;
-      height: 3px;
-      background-color: var(--accent);
-      bottom: 0;
-      left: 0;
-    }
-    .footer-bottom {
-      margin-top: 50px;
-      padding-top: 30px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      text-align: center;
-    }
-    .footer-bottom p {
-      color: rgba(255,255,255,0.6);
-      margin: 0;
-    }
+      /* Staggered animations for services */
+      .service-box {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+      .service-box:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .service-box:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .service-box:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .service-box:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .service-box:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .service-box:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+      .service-box:nth-child(7) {
+        animation-delay: 0.7s;
+      }
+      .service-box:nth-child(8) {
+        animation-delay: 0.8s;
+      }
 
-    /* Scroll to Top */
-    .scroll-to-top {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 55px;
-      height: 55px;
-      background-color: var(--accent);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-      transition: all 0.4s;
-      z-index: 999;
-      opacity: 0;
-      visibility: hidden;
-    }
-    .scroll-to-top.show {
-      opacity: 1;
-      visibility: visible;
-    }
-    .scroll-to-top:hover {
-      background-color: var(--secondary);
-      transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-    }
-
-    /* Responsive */
-    @media (max-width: 991.98px) {
-      .hero h1 { font-size: 3.5rem; }
-      .process-step:not(:last-child)::after { display: none; }
-      .promise-content { flex-direction: column; }
-    }
-    @media (max-width: 767.98px) {
-      .hero h1 { font-size: 2.8rem; }
-      .section { padding: 80px 0; }
-      .service-card { margin-bottom: 30px; }
-      .mobile-promo h1 { font-size: 2rem; }
-    }
-    @media (max-width: 575.98px) {
-      .hero h1 { font-size: 2.3rem; }
-      .btn-primary, .btn-outline-primary { width: 100%; margin-bottom: 15px; }
-      .stat-item { margin-bottom: 15px; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Navbar -->
-  <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="#">
-        <i class="fas fa-fingerprint"></i> Primax Live Scan
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-content text-center text-white">
-      <h1 class="animated animate__fadeInUp">Trusted Live Scan Fingerprinting</h1>
-      <p class="animated animate__fadeInUp delay-1">
-        Primax Live Scan provides fast, accurate, and certified fingerprinting services for employment, licensing, and personal background checks.
-      </p>
-      <div class="mt-4 animated animate__fadeInUp delay-2">
-        <a href="#contact" class="btn btn-primary">Book an Appointment</a>
-        <a href="#services" class="btn btn-outline-primary ms-3">View Services</a>
-      </div>
-
-      <div class="hero-stats d-flex justify-content-center flex-wrap mt-5">
-        <div class="stat-item mx-3 animated animate__fadeInUp delay-3">
-          <div class="stat-number">10+</div>
-          <p class="stat-label">Years Experience</p>
-        </div>
-        <div class="stat-item mx-3 animated animate__fadeInUp delay-4">
-          <div class="stat-number">5,000+</div>
-          <p class="stat-label">Clients Served</p>
-        </div>
-        <div class="stat-item mx-3 animated animate__fadeInUp delay-5">
-          <div class="stat-number">24 Hrs</div>
-          <p class="stat-label">FBI Results</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section id="services" class="section section-light">
-    <div class="container">
-      <div class="section-title">
-        <h2>What We Do</h2>
-        <p class="section-subtitle">We help keep neighborhoods safe with one fingerprint at a time.</p>
-      </div>
-
-      <div class="row">
-        <!-- Service 1 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="service-card">
-            <div class="service-card-inner">
-              <div class="service-icon"><i class="fas fa-fingerprint"></i></div>
-              <h3>Fingerprinting</h3>
-              <p>Digital fingerprint capture submitted directly to DOJ/FBI for fast processing.</p>
-              <a href="#contact" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-        <!-- Service 2 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="service-card">
-            <div class="service-card-inner">
-              <div class="service-icon"><i class="fas fa-ink-roller"></i></div>
-              <h3>Ink Fingerprinting</h3>
-              <p>Traditional ink-based fingerprinting for legacy requirements.</p>
-              <a href="#contact" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-        <!-- Service 3 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="service-card">
-            <div class="service-card-inner">
-              <div class="service-icon"><i class="fas fa-search"></i></div>
-              <h3>Background Checks</h3>
-              <p>Comprehensive screening using law enforcement databases.</p>
-              <a href="#contact" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-        <!-- Service 4 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="service-card">
-            <div class="service-card-inner">
-              <div class="service-icon"><i class="fas fa-car"></i></div>
-              <h3>Mobile Live Scan</h3>
-              <p>We come to you—offices, schools, events. Available 7 days a week.</p>
-              <a href="#contact" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-        <!-- Service 5 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="service-card">
-            <div class="service-card-inner">
-              <div class="service-icon"><i class="fas fa-file-alt"></i></div>
-              <h3>FBI Criminal History Report</h3>
-              <p>Get your personal FBI Rap Sheet within 24 hours of processing.</p>
-              <a href="#contact" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-        <!-- Service 6 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="service-card">
-            <div class="service-card-inner">
-              <div class="service-icon"><i class="fas fa-user-shield"></i></div>
-              <h3>Criminal Records – Request Your Own (DOJ)</h3>
-              <p>Official DOJ Record Review process. Results in 2–5 days.</p>
-              <a href="#contact" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-        <!-- Service 7 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="service-card">
-            <div class="service-card-inner">
-              <div class="service-icon"><i class="fas fa-passport"></i></div>
-              <h3>Passport Photo Services</h3>
-              <p>Coming soon – professional photos for your travel documents.</p>
-              <a href="#contact" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-        <!-- Service 8 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="service-card">
-            <div class="service-card-inner">
-              <div class="service-icon"><i class="fas fa-file-signature"></i></div>
-              <h3>Notary Services</h3>
-              <p>Coming soon – certified notarization for your legal documents.</p>
-              <a href="#contact" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
+      /* Responsive */
+      @media (max-width: 991px) {
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        .hero p {
+          font-size: 1.1rem;
+        }
+        .section-title h2 {
+          font-size: 2.4rem;
+        }
+      }
+      @media (max-width: 767px) {
+        .hero h1 {
+          font-size: 2.3rem;
+        }
+        .section-title h2 {
+          font-size: 2rem;
+        }
+        .service-box {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (max-width: 575px) {
+        .btn-primary,
+        .btn-outline-light {
+          width: 100%;
+          margin-bottom: 12px;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .section-title h2 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-fingerprint"></i> Primax Live Scan
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#how-it-works">How It Works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </nav>
 
-  <!-- How It Works -->
-  <section id="how-it-works" class="process-section">
-    <div class="container">
-      <div class="section-title">
-        <h2 class="text-white">How It Works</h2>
-        <p class="section-subtitle text-white">You have to follow a simple 3-step process.</p>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-md-4 col-sm-6 mb-4">
-          <div class="process-step">
-            <div class="process-step-icon"><i class="fas fa-id-card"></i></div>
-            <h4>Bring Valid ID</h4>
-            <p>Walk in with a government-issued photo ID and payment.</p>
-          </div>
-        </div>
-        <div class="col-md-4 col-sm-6 mb-4">
-          <div class="process-step">
-            <div class="process-step-icon"><i class="fas fa-file-signature"></i></div>
-            <h4>Fill Out Form</h4>
-            <p>Complete your Live Scan request form with our assistance.</p>
-          </div>
-        </div>
-        <div class="col-md-4 col-sm-6 mb-4">
-          <div class="process-step">
-            <div class="process-step-icon"><i class="fas fa-fingerprint"></i></div>
-            <h4>Get Fingerprinted</h4>
-            <p>Quick, clean digital scan—no ink, no mess.</p>
-          </div>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container text-center text-white hero-content">
+        <h1 class="mb-4">Live Scan Fingerprinting Services</h1>
+        <p class="mb-5">
+          Primax Live Scan is providing high-quality background check &
+          fingerprinting services for employee verifications and any individual
+          who needs background check services.
+        </p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="#contact" class="btn btn-primary">Contact Us</a>
+          <a
+            href="https://calendly.com/onestoplivescan"
+            target="_blank"
+            class="btn btn-outline-light"
+            >Walk-in or Book an Appointment</a
+          >
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Our Promise -->
-  <section class="section section-dark">
-    <div class="container">
-      <div class="promise-content">
-        <div class="promise-text">
-          <h2>Our Promise</h2>
-          <p class="mt-3">
-            We provide our services with high efficiency and professionalism. When hiring us, employers can rest assured that the job candidate's background is thoroughly checked. We are also known for our quick results and quality of service.
+    <!-- What We Do -->
+    <section id="services" class="py-5 bg-white">
+      <div class="container">
+        <div class="section-title">
+          <h2>What We Do</h2>
+          <p class="text-center text-muted mt-3">
+            We help keep neighborhoods safe with one fingerprint at a time. Our
+            certified and trained operators scan fingerprints and conduct
+            comprehensive background checks using these prints with databases
+            from law enforcement agencies.<br /><strong
+              >We offer the following:</strong
+            >
           </p>
-          <a href="#contact" class="btn btn-primary mt-3">Learn More</a>
         </div>
-        <div class="promise-img">
-          <img src="https://onestoplivescan.com/wp-content/uploads/2022/10/04.png" alt="Our Promise" />
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Mobile Promo -->
-  <section class="mobile-promo">
-    <div class="container">
-      <h1>Mobile Live Scan Service – LET US COME TO YOU</h1>
-      <p>
-        We are a Local Live Scan Company in Sacramento.<br>
-        We can come to your place to scan your fingerprint.<br>
-        We're available 7 days a week and can easily fit into your schedule.<br>
-        Call/Text for Details! <a href="tel:+19168427864">(916) 842-7864</a>
-      </p>
-      <a href="#contact" class="btn btn-primary">Contact Us</a>
-    </div>
-  </section>
-
-  <!-- Status Check -->
-  <section class="section section-light">
-    <div class="container">
-      <div class="section-title">
-        <h2>LIVE SCAN STATUS CHECK</h2>
-      </div>
-      <div class="status-check">
-        <p><strong>For California Applicants:</strong><br>
-        To check the status of your live scan, visit the DOJ website:  
-        <a href="https://applicantstatus.doj.ca.gov/" target="_blank" rel="noopener">https://applicantstatus.doj.ca.gov/</a></p>
-        <p><strong>You will need:</strong><br>
-        - Your date of birth<br>
-        - The ATI number (found on your Live Scan request form)</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact CTA -->
-  <section id="contact" class="section section-dark text-center">
-    <div class="container">
-      <h2>Ready to Get Started?</h2>
-      <p class="section-subtitle">Visit us or book an appointment today.</p>
-      <a href="tel:+19168427864" class="btn btn-primary mt-3">Call Now: (916) 842-7864</a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4 col-md-6 footer-col">
-          <div class="footer-logo">
-            <i class="fas fa-fingerprint"></i> Primax Live Scan
+        <div class="row g-4 justify-content-center">
+          <!-- Service 1 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-box position-relative">
+              <img
+                src="img/finger printing.webp"
+                class="service-img"
+                alt="Fingerprinting"
+              />
+              <div class="service-number">01</div>
+              <div class="service-content">
+                <h3>Fingerprinting</h3>
+                <a href="/services/" class="btn-service"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
           </div>
-          <p>THE MOST TRUSTED NAME IN LIVE SCAN</p>
-        </div>
-        <div class="col-lg-2 col-md-6 footer-col">
-          <h5 class="footer-title">Quick Links</h5>
-          <a href="#" class="footer-link">Home</a>
-          <a href="#services" class="footer-link">Services</a>
-          <a href="#how-it-works" class="footer-link">How It Works</a>
-          <a href="#contact" class="footer-link">Contact</a>
-        </div>
-        <div class="col-lg-3 col-md-6 footer-col">
-          <h5 class="footer-title">Contact Info</h5>
-          <p><i class="fas fa-map-marker-alt"></i> 8977 Folsom Blvd.<br>Sacramento, CA 95826</p>
-          <p><i class="fas fa-phone-alt"></i> <a href="tel:+19168427864" class="footer-link">(916) 842-7864</a></p>
-          <p><i class="fas fa-envelope"></i> support@primaxlivescan.com</p>
-        </div>
-        <div class="col-lg-3 col-md-6 footer-col">
-          <h5 class="footer-title">Hours</h5>
-          <p><strong>Mon – Fri:</strong> 10:00 AM – 7:00 PM<br>
-          <strong>Sat & Sun:</strong> 10:00 AM – 6:00 PM</p>
+          <!-- Service 3 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-box position-relative">
+              <img
+                src="img/background-check.jpg"
+                class="service-img"
+                alt="Background Checks"
+              />
+              <div class="service-number">03</div>
+              <div class="service-content">
+                <h3>Background Checks</h3>
+                <a href="/services/" class="btn-service"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <!-- Service 4 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-box position-relative">
+              <img
+                src="img/Car.png"
+                class="service-img"
+                alt="Mobile Live Scan"
+              />
+              <div class="service-number">04</div>
+              <div class="service-content">
+                <h3>Mobile Live Scan</h3>
+                <a href="/services/" class="btn-service"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <!-- Service 5 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-box position-relative">
+              <img
+                src="img/FBI-Background-Check-Results-1.png"
+                class="service-img"
+                alt="FBI Report"
+              />
+              <div class="service-number">05</div>
+              <div class="service-content">
+                <h3>FBI Criminal History Report</h3>
+                <p class="small">
+                  (FBI Only)<br />Results available within 24hrs...
+                </p>
+                <a href="/services/" class="btn-service"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <!-- Service 6 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="service-box position-relative">
+              <img
+                src="img/gettyimages-1324167-612x612.jpg"
+                class="service-img"
+                alt="DOJ"
+              />
+              <div class="service-number">06</div>
+              <div class="service-content">
+                <h3>Criminal Records – Request Your Own (DOJ Only)</h3>
+                <p class="small">
+                  The standard processing time is two to five days...
+                </p>
+                <a href="/services/" class="btn-service"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <!-- Service 7 -->
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2025 Primax Live Scan. All Rights Reserved.</p>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-5 bg-light">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-5 mb-4 mb-lg-0">
+            <img
+              src="img/1.jpg"
+              class="img-fluid rounded-3 shadow-lg"
+              alt="How It Works"
+              style="animation: fadeInUp 1s ease-out"
+            />
+          </div>
+          <div class="col-lg-6 offset-lg-1">
+            <h2 class="mb-4">How It Works</h2>
+            <p>
+              You have to follow a simple 3-step process to get the screening
+              job done efficiently.
+            </p>
+            <div class="mt-4">
+              <div class="how-it-works-item">
+                <i class="far fa-check-circle check-icon"></i>
+                <span
+                  >Walk into our location with a valid ID and a form of
+                  payment.</span
+                >
+              </div>
+              <div class="how-it-works-item">
+                <i class="far fa-check-circle check-icon"></i>
+                <span
+                  >Fill out your request for a live scan and complete the
+                  form.</span
+                >
+              </div>
+              <div class="how-it-works-item">
+                <i class="far fa-check-circle check-icon"></i>
+                <span>Get fingerprinted.</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </footer>
+    </section>
 
-  <!-- Scroll to Top -->
-  <a href="#" class="scroll-to-top" id="scrollToTop">
-    <i class="fas fa-chevron-up"></i>
-  </a>
+    <!-- Our Promise -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h2 class="mb-3">Our Promise</h2>
+            <p class="lead">
+              We provide our services with high efficiency and professionalism.
+              When hiring us, employers can rest assured that the job
+              candidate's background is thoroughly checked. We are also known
+              for our quick results and quality of service.
+            </p>
+            <a href="/about/" class="btn btn-primary mt-3">Learn More</a>
+          </div>
+          <div class="col-lg-6 mt-4 mt-lg-0 text-center">
+            <img
+              src="img/2.jpg"
+              class="img-fluid rounded-3 shadow-lg"
+              alt="Our Promise"
+              style="
+                max-height: 300px;
+                object-fit: contain;
+                animation: fadeInUp 1s ease-out 0.2s both;
+              "
+            />
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- Scripts -->
-  <script>
-    // Navbar scroll effect
-    window.addEventListener('scroll', () => {
-      const navbar = document.getElementById('navbar');
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
+    <!-- Mobile Promo -->
+    <section class="mobile-promo">
+      <div class="container">
+        <h2 class="mb-4">Mobile Live Scan Service – LET US COME TO YOU</h2>
+        <p class="lead mt-3">
+          We are a Local Live Scan Company in Sacramento.<br />
+          We can come to your place to scan your fingerprint.<br />
+          We're available 7 days a week and can easily fit into your
+          schedule.<br />
+          Call/Text for Details!
+          <a href="tel:+19168427864" class="text-dark fw-bold"
+            >(916) 842-7864</a
+          >
+        </p>
+        <a href="#contact" class="btn btn-primary mt-3">Contact Us</a>
+      </div>
+    </section>
 
-      // Scroll-to-top button
-      const scrollTopBtn = document.getElementById('scrollToTop');
-      if (window.scrollY > 300) {
-        scrollTopBtn.classList.add('show');
-      } else {
-        scrollTopBtn.classList.remove('show');
-      }
-    });
+    <!-- Status Check -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="section-title">
+          <h2>LIVE SCAN STATUS CHECK</h2>
+        </div>
+        <div class="alert alert-light p-4 rounded-3 shadow-sm">
+          <p>
+            <strong>For California Applicants:</strong><br />
+            To check the status of your live scan, visit the DOJ website:<br />
+            <a
+              href="https://applicantstatus.doj.ca.gov/"
+              target="_blank"
+              rel="noopener"
+              class="text-decoration-underline"
+              >https://applicantstatus.doj.ca.gov/</a
+            >
+          </p>
+          <p>
+            <strong>You will need:</strong><br />
+            – Your date of birth<br />
+            – The ATI number (on your Live Scan request form)
+          </p>
+        </div>
+      </div>
+    </section>
 
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          window.scrollTo({
-            top: target.offsetTop - 80,
-            behavior: 'smooth'
-          });
+    <!-- Contact CTA -->
+    <section id="contact" class="py-5 bg-light text-center">
+      <div class="container">
+        <h2 class="mb-3">Ready to Get Started?</h2>
+        <p class="text-muted lead">Visit us or book an appointment today.</p>
+        <a href="tel:+19168427864" class="btn btn-primary mt-3"
+          >Call Now: (916) 842-7864</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row g-4 mb-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-logo">
+              <i class="fas fa-fingerprint"></i> Primax Live Scan
+            </div>
+            <p class="opacity-75">THE MOST TRUSTED NAME IN LIVE SCAN</p>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h5 class="footer-title">Quick Links</h5>
+            <a href="#" class="footer-link">Home</a>
+            <a href="#services" class="footer-link">Services</a>
+            <a href="#how-it-works" class="footer-link">How It Works</a>
+            <a href="#contact" class="footer-link">Contact</a>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-title">Contact Info</h5>
+            <p>
+              <i class="fas fa-map-marker-alt me-2"></i> 8977 Folsom Blvd.<br />Sacramento,
+              CA 95826
+            </p>
+            <p>
+              <i class="fas fa-phone-alt me-2"></i>
+              <a href="tel:+19168427864" class="footer-link">(916) 842-7864</a>
+            </p>
+            <p>
+              <i class="fas fa-envelope me-2"></i> support@primaxlivescan.com
+            </p>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-title">Hours</h5>
+            <p>
+              <strong>Mon – Fri:</strong> 10:00 AM – 7:00 PM<br />
+              <strong>Sat & Sun:</strong> 10:00 AM – 6:00 PM
+            </p>
+          </div>
+        </div>
+        <div
+          class="text-center pt-4 border-top border-secondary border-opacity-25"
+        >
+          <p class="mb-0 opacity-75">
+            &copy; 2025 Primax Live Scan. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Navbar scroll effect
+      window.addEventListener("scroll", () => {
+        const navbar = document.getElementById("mainNavbar");
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
         }
       });
-    });
-  </script>
 
-</body>
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const offset = 80;
+            const targetPosition = target.offsetTop - offset;
+            window.scrollTo({
+              top: targetPosition,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Add animation when elements come into view
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Observe service boxes
+      document.querySelectorAll(".service-box").forEach((box) => {
+        box.style.opacity = "0";
+        box.style.transform = "translateY(30px)";
+        box.style.transition = "opacity 0.6s ease-out, transform 0.6s ease-out";
+        observer.observe(box);
+      });
+    </script>
+  </body>
 </html>
